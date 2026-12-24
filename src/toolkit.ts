@@ -70,8 +70,11 @@ class PaddleMCPServer extends McpServer {
       }
 
       const annotations = {
+        title: tool.name,
         readOnlyHint: !write,
-        destructiveHint: write ? destructive : undefined,
+        destructiveHint: write ? destructive : false,
+        idempotentHint: !write,
+        openWorldHint: true,
       };
 
       this.tool(
